@@ -9,7 +9,11 @@
       const current = document.querySelector('.page.active')?.dataset.page;
       const result = originalShowPage.call(this, name, ...args);
       const actual = document.querySelector('.page.active')?.dataset.page;
-      if (current && actual && current !== actual) pages.push(current);
+      if (actual === 'home') {
+        pages.length = 0;
+      } else if (current && actual && current !== actual && pages[pages.length - 1] !== current) {
+        pages.push(current);
+      }
       return result;
     };
   }
@@ -17,6 +21,10 @@
   window.__tuNativeBack = () => {
     if ((typeof otaUploading !== 'undefined' && otaUploading) || saving) return 'busy';
     if (document.querySelector('.warningModal.show')) return 'modal';
+    if (document.body.classList.contains('setup-active')) {
+      const cancelBtn = document.getElementById('cancelProfileChangeBtn');
+      if (cancelBtn && cancelBtn.style.display !== 'none') { cancelBtn.click(); return 'handled'; }
+    }
     const sheet = document.querySelector('#selectSheetBack.show') || document.querySelector('#sheetback.show');
     if (sheet) { sheet.click(); return 'handled'; }
     const panel = document.querySelector('.panel.show .backbtn');

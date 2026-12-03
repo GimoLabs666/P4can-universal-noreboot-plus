@@ -1,4 +1,4 @@
-# P4can-universal-noreboot-plus (`3.35.3.8`)
+# P4can-universal-noreboot-plus (`3.35.3.10`)
 
 > **Language / 语言**: **English** | **[简体中文说明 (README.zh-CN.md)](README.zh-CN.md)**
 
@@ -6,8 +6,12 @@ An enhanced ESP32-P4 Tesla CAN gateway firmware built upon **[CARyanChan/P4can-u
 
 While adding new lighting, networking, and diagnostic capabilities, **TLSSC Anti-Reboot (`0x331` via `tlssc_norestart.h`) strictly retains the highest TX and task priority** on CAN-B (`P4_TLSSC_NR_PRIORITY_YIELD`). Both **ESP32-P4 + ESP32-C5** (5 GHz Dual-Band & Wi-Fi 6) and **ESP32-P4 + ESP32-C6** (2.4 GHz Wi-Fi 6) boards are supported with 32 MB flash builds.
 
-> **v3.35.3.8 Updates**:
-> - Optimized auto-shift interaction logic.
+> **v3.35.3.10 Updates**:
+> - Polished the dashboard UI (English & zh-CN).
+> - Fixed intermittent Wi-Fi connection failures on **C6** boards: `802.11ax` now defaults off with a high-compatibility 11b/g/n HT20 AP and modem sleep disabled, avoiding the 4-way handshake timeouts that misreported "wrong password".
+> - Fixed Wi-Fi not reconnecting after the **relay (repeater) uplink** dropped: the SoftAP is no longer rebuilt, and reconnection probing is gentler so connected clients stay online.
+> - Added experimental **passenger seat adjustment / seat memory** (still being refined).
+> - Android companion app updated to **v1.3.1** (zh-CN).
 
 <p align="center">
   <img src="docs/images/wifi-dns-filter.png" alt="Repeater DNS Domain Filter & 200/204 Probe Spoof" width="380" />
@@ -58,11 +62,19 @@ Turn your P4-CAN module into an internet-sharing **AP + STA NAPT repeater** so p
   <img src="docs/images/home-overview.png" alt="Home Dashboard with MCU Temperature and Uptime" width="380" />
 </p>
 
-### 5. Multi-Mode Android Companion App (`android-app/`, `v1.3.0`)
-Download APK directly: **[P4can-App-v1.3.0-multi-mode.apk](android-app/P4can-App-v1.3.0-multi-mode.apk)** (also attached to **GitHub Releases**; uninstall any previous `1.2.1` signature build before installing):
+### 5. Multi-Mode Android Companion App (`android-app/`, `v1.3.0` / `v1.3.1`)
+Download APK directly (also attached to **GitHub Releases**; uninstall any previous `1.2.1` signature build before installing):
+- **[P4can-App-v1.3.1-zh-CN.apk](android-app/P4can-App-v1.3.1-zh-CN.apk)** — `v1.3.1` (zh-CN): predictive back navigation (Android 13+), WebView history back, double-back-to-exit confirmation.
+- **[P4can-App-v1.3.0-multi-mode.apk](android-app/P4can-App-v1.3.0-multi-mode.apk)** — `v1.3.0` (multi-mode).
+
+Connection modes (`v1.3.0` multi-mode build):
 - **Mode 1 — Default AP (`192.168.4.1`)**: Original direct AP connection mode via `WifiNetworkSpecifier` or manual Wi-Fi.
 - **Mode 2 — Phone Hotspot Relay (No Wi-Fi Switch Needed)**: Keep your phone's Personal Hotspot enabled for ESP32 STA uplink; the app locates ESP32 automatically via **UDP `42100` broadcast** (`P4CAN_DISCOVER`) + fast LAN `/24` HTTP probing without disconnecting cellular data or hotspot.
 - **Mode 3 — Pseudo-Public AP IP (`100.100.1.1`)**: Removes the hardcoded `192.168.4.1`-only HTTP restriction in `UrlPolicy` and `network_security_config.xml`, allowing saving and direct HTTP connection to `100.100.1.1` or custom private IPv4 addresses.
+
+### 6. Passenger Seat Adjustment / Seat Memory (Experimental, `seat_memory.h` / `seat_memory_pure.h`)
+- Reads real-time passenger seat position feedback from the BODY CAN bus (`0x4E3`) and applies saved positions via the seat control template (`0x4F3`), with occupancy & seatbelt awareness, a dedicated task and HTTP API endpoints (`/api/seat/stats`, `/api/seat/config`, `/api/seat/action`); observe-only on Model YL.
+- ⚠️ **Beta — still being tuned**: validate thoroughly on your own vehicle before relying on it.
 
 ---
 
@@ -118,17 +130,6 @@ Heartfelt thanks to the authors and contributors of the two source projects that
 
 If this open-source firmware helped your build, feel free to buy the maintainer a coffee! / 如果这个开源固件帮到了你，欢迎请作者喝杯咖啡：
 
-<table align="center">
-  <tr>
-    <td align="center" width="300">
-      <a href="https://buymeacoffee.com/victorhall6055" target="_blank">
-        <img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Sponsor-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee" width="240" />
-      </a>
-      <br/><br/>
-      <a href="https://buymeacoffee.com/victorhall6055">BUY ME A COFFEE</a>
-    </td>
-    <td align="center" width="300">
-      <img src="docs/images/sponsor.jpg" alt="Sponsor QR Code / 赞赏码" width="220" />
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/images/sponsor.jpg" alt="Sponsor QR Code / 赞赏码" width="320" />
+</p>

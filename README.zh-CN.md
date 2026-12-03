@@ -1,4 +1,4 @@
-# P4can-universal-noreboot-plus（`3.35.3.8`）
+# P4can-universal-noreboot-plus（`3.35.3.10`）
 
 > **语言 / Language**：**简体中文** | **[English (README.md)](README.md)**
 
@@ -6,8 +6,12 @@
 
 设计第一原则：**防重启模块（`tlssc_norestart.h` / `0x331`）在任何时候均保留最高发送与任务调度优先级（`P4_TLSSC_NR_PRIORITY_YIELD`）**，新增功能绝不抢占防重启窗口。
 
-> **v3.35.3.8 更新内容**：
-> - 优化自动换挡交互逻辑。
+> **v3.35.3.10 更新内容**：
+> - 优化了仪表盘 UI（中英文版）。
+> - 修复 **C6** 概率性 Wi-Fi 连不上的问题：`802.11ax` 默认关闭，热点改用高兼容 11b/g/n HT20 并禁用调制解调器休眠，避免四次握手超时被误报为「密码错误」。
+> - 修复**中继模式断开后 Wi-Fi 连不上**的问题：上游掉线不再重建 SoftAP，重连探测更温和，已连接的热点客户端不掉线。
+> - 新增**副驾座椅调节 / 座椅记忆**（调试中，待完善）。
+> - Android 客户端更新至 **v1.3.1**（中文版）。
 
 <p align="center">
   <img src="docs/images/wifi-dns-filter.png" alt="中继域名过滤与 200/204 联网检测伪装" width="380" />
@@ -57,11 +61,19 @@
   <img src="docs/images/home-overview.png" alt="主页顶部温度与运行时长显示" width="380" />
 </p>
 
-### 5. 全新多模式 Android 控制端 App（`android-app/`，`v1.3.0`）
-安装包直接下载：**[P4can-App-v1.3.0-multi-mode.apk](android-app/P4can-App-v1.3.0-multi-mode.apk)**（同时随 **GitHub Releases** 附带发布；由于更换签名，请先卸载旧版 `1.2.1` 后安装）：
+### 5. 全新多模式 Android 控制端 App（`android-app/`，`v1.3.0` / `v1.3.1`）
+安装包直接下载（同时随 **GitHub Releases** 附带发布；由于更换签名，请先卸载旧版 `1.2.1` 后安装）：
+- **[P4can-App-v1.3.1-zh-CN.apk](android-app/P4can-App-v1.3.1-zh-CN.apk)** — `v1.3.1`（中文版）：支持 Android 13+ 预测性返回手势、WebView 历史页返回、双击返回键退出确认。
+- **[P4can-App-v1.3.0-multi-mode.apk](android-app/P4can-App-v1.3.0-multi-mode.apk)** — `v1.3.0`（多模式版）。
+
+连接模式（`v1.3.0` 多模式版）：
 - **模式 1 · 原始 AP 直连（`192.168.4.1`）**：保留原版自动/手动连接模块 Wi-Fi 逻辑。
 - **模式 2 · 手机热点中继连接（免连 ESP32 热点）**：当手机已开启个人热点供 ESP32 中继联网时，无需再将手机 Wi-Fi 切去连模块；App 通过 **UDP `42100` 广播发现** + 热点网段并发探测自动定位 ESP32 并打开控制台，手机移动网络与热点全程在线（亦支持手动指定固定 IP）。
 - **模式 3 · 伪公网 IP 直连（`100.100.1.1`）**：解除原版仅允许 `192.168.4.1` HTTP 保存与明文访问的限制，支持直接保存并连接 `100.100.1.1` 或其它合法内网 IPv4 地址。
+
+### 6. 副驾座椅调节 / 座椅记忆（调试中，`seat_memory.h` / `seat_memory_pure.h`）
+- 读取车身 CAN 总线副驾座椅实时位置反馈（`0x4E3`），按座椅控制模板（`0x4F3`）下发调节与记忆位置，具备占位 / 安全带感知、独立任务与 HTTP API（`/api/seat/stats`、`/api/seat/config`、`/api/seat/action`）；Model YL 上仅观测不发送。
+- ⚠️ **Beta 功能、尚在调校中** —— 请在自车上充分验证后再实际使用。
 
 ---
 

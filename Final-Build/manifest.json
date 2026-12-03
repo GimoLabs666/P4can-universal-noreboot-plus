@@ -1,42 +1,42 @@
 [
   {
     "file": "P4can-universal-noreboot.C5.en.OTA.REV3.X.bin",
-    "size": 1617360,
-    "sha256": "2b00ac30729faf688e1f474a6a019acfcf52a41a722478f5947013c393cfb852"
+    "size": 1629200,
+    "sha256": "d44f04d35afcaff033d454ba37729d8c9c61fc094ca82b341d35d945ed8049a6"
   },
   {
     "file": "P4can-universal-noreboot.C5.en.FULLFLASH.REV3.X.merged.bin",
     "size": 33554432,
-    "sha256": "3f7990b20a15b794a1b8fe377c5075a3e2acb81a11155c2ef23f8af9eeac8d1b"
+    "sha256": "45eee1b9ea50b75aa58c49ae38d75c04de4cce8974fa53f9a653d5e0ad6dc12c"
   },
   {
     "file": "P4can-universal-noreboot.C5.zh-CN.OTA.REV3.X.bin",
-    "size": 1623152,
-    "sha256": "663b7a3e06e6cc90d9be50322a725da3fbe44a5f59211b08a1296648ee3f467a"
+    "size": 1634112,
+    "sha256": "1357f364aef36495184e08b3793e5c305d6e557d9414cc72ce73a6f51a9eed05"
   },
   {
     "file": "P4can-universal-noreboot.C5.zh-CN.FULLFLASH.REV3.X.merged.bin",
     "size": 33554432,
-    "sha256": "d68d1b3591718d8b243753c31b34cb2c5c45101055bf28b013ab924ed8b76264"
+    "sha256": "2f8551bd3afccffe54acbbc3d01f65517ed663d1e6a1429d7a64305672b5dc9c"
   },
   {
     "file": "P4can-universal-noreboot.C6.en.OTA.REV3.X.bin",
-    "size": 1617184,
-    "sha256": "c6a0f5bd1187928cae15cc967c3ae23c08d971e7684bea6a99e3dfadac356532"
+    "size": 1629088,
+    "sha256": "66b499323224d919dfd7144baeb11f778e61dc605cc35c1c55da91d9f127ab71"
   },
   {
     "file": "P4can-universal-noreboot.C6.en.FULLFLASH.REV3.X.merged.bin",
     "size": 33554432,
-    "sha256": "6d9264b7539338049f7adce7ef8f8b6767c3741fc9852760b80ee5a626bfc99a"
+    "sha256": "3839b823434b9a75bea680d244c95f178bc0e381ae4231bcee5f02e1cc0793d8"
   },
   {
     "file": "P4can-universal-noreboot.C6.zh-CN.OTA.REV3.X.bin",
-    "size": 1622992,
-    "sha256": "12e8927e3fd358f48298e9e466eeeecf38922b799b13632db5299b638b7c94b6"
+    "size": 1634000,
+    "sha256": "b23d6fb4e04445a2779c683cde22815592c0758074d66c3401e83e4e53a8432a"
   },
   {
     "file": "P4can-universal-noreboot.C6.zh-CN.FULLFLASH.REV3.X.merged.bin",
     "size": 33554432,
-    "sha256": "b2565dfcb0b872d0c3b04acf651e3f6576b20d0d265a5bc60bf0f25259127eb7"
+    "sha256": "91cb5547f85e09f1003e297ecb2457cedf5d9d8a9b5d6dbe4e43ee5da0b8cf93"
   }
 ]

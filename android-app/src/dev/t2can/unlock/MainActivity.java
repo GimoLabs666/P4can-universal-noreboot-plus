@@ -70,6 +70,8 @@ public class MainActivity extends Activity implements ConnectionManager.Listener
     private String activeDashboardHome = UrlPolicy.DEFAULT_HOME;
     private boolean dashboardVisible = false;
     private boolean pageLoaded = false;
+    private long lastBackExitMs = 0L;
+    private Object backInvokedCallbackRef = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -96,6 +98,15 @@ public class MainActivity extends Activity implements ConnectionManager.Listener
         renderModeSelector(initial.mode);
         updateFooter(initial);
 
+        if (Build.VERSION.SDK_INT >= 33) {
+            backInvokedCallbackRef = Api33BackHelper.register(this, new Runnable() {
+                @Override
+                public void run() {
+                    handleBackNavigation();
+                }
+            });
+        }
+
         if (savedInstanceState == null) {
             if (connectionManager.needsWifiPermissionForActive()) {
                 requestPermissions(new String[]{PermissionPolicy.permission()}, REQ_WIFI_PERMISSION);
@@ -117,6 +128,10 @@ public class MainActivity extends Activity implements ConnectionManager.Listener
     @Override
     protected void onDestroy() {
         mainHandler.removeCallbacksAndMessages(null);
+        if (Build.VERSION.SDK_INT >= 33 && backInvokedCallbackRef != null) {
+            Api33BackHelper.unregister(this, backInvokedCallbackRef);
+            backInvokedCallbackRef = null;
+        }
         if (connectionManager != null) {
             connectionManager.destroy();
         }
@@ -131,6 +146,10 @@ public class MainActivity extends Activity implements ConnectionManager.Listener
 
     @Override
     public void onBackPressed() {
+        handleBackNavigation();
+    }
+
+    private void handleBackNavigation() {
         if (dashboardVisible && webView != null) {
             webView.evaluateJavascript(
                     "window.__tuNativeBack?window.__tuNativeBack():'exit';",
@@ -149,13 +168,45 @@ public class MainActivity extends Activity implements ConnectionManager.Listener
                                         R.string.modal_open,
                                         Toast.LENGTH_SHORT).show();
                             } else if (!"handled".equals(trimmed)) {
-                                showConnectionScreen();
+                                if (webView.canGoBack()) {
+                                    webView.goBack();
+                                } else {
+                                    lastBackExitMs = 0L;
+                                    showConnectionScreen();
+                                }
                             }
                         }
                     });
             return;
         }
-        super.onBackPressed();
+        long now = android.os.SystemClock.uptimeMillis();
+        if (now - lastBackExitMs <= 2000L) {
+            finish();
+        } else {
+            lastBackExitMs = now;
+            Toast.makeText(this, R.string.exit_confirm, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private static final class Api33BackHelper {
+        static Object register(final Activity activity, final Runnable handler) {
+            android.window.OnBackInvokedCallback cb = new android.window.OnBackInvokedCallback() {
+                @Override
+                public void onBackInvoked() {
+                    handler.run();
+                }
+            };
+            activity.getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, cb);
+            return cb;
+        }
+
+        static void unregister(Activity activity, Object cbRef) {
+            if (cbRef instanceof android.window.OnBackInvokedCallback) {
+                activity.getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(
+                        (android.window.OnBackInvokedCallback) cbRef);
+            }
+        }
     }
 
     @Override
@@ -656,9 +707,9 @@ public class MainActivity extends Activity implements ConnectionManager.Listener
         ConnectionManager.UiState st = connectionManager.state();
         String fw = (st != null && st.phase == ConnectionSession.PHASE_CONNECTED) ? st.firmwareVersion : "";
         if (!fw.isEmpty()) {
-            footerView.setText(target + " · 固件 " + fw + " · App 1.3.0 · 一缕微光");
+            footerView.setText(target + " · 固件 " + fw + " · App 1.3.1 · 一缕微光");
         } else {
-            footerView.setText(target + " · App 1.3.0 · 一缕微光");
+            footerView.setText(target + " · App 1.3.1 · 一缕微光");
         }
         footerView.setEllipsize(TextUtils.TruncateAt.END);
         footerView.setSingleLine(true);
