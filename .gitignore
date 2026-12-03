@@ -4,9 +4,5 @@ build_variants/
 # Android signing intermediate (keystore signature dump, not source)
 *.idsig
 
-# 32 MB full-flash rescue / merged images are distributed via GitHub Releases,
-# not committed to the git repository (see Final-Build/manifest.json for hashes).
-Final-Build/*.FULLFLASH.REV3.X.merged.bin
-
 # Duplicated APK copy in Final-Build; the canonical APK lives under android-app/
 Final-Build/*.apk
