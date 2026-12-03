@@ -125,7 +125,7 @@ If this open-source firmware helped your build, feel free to buy the maintainer 
         <img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Sponsor-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee" width="240" />
       </a>
       <br/><br/>
-      <sub>Credit Card / Apple Pay / Google Pay</sub>
+      <a href="https://buymeacoffee.com/victorhall6055">BUY ME A COFFEE</a>
     </td>
     <td align="center" width="300">
       <img src="docs/images/sponsor.jpg" alt="Sponsor QR Code / 赞赏码" width="220" />
