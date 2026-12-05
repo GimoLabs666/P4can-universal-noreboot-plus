@@ -133,6 +133,17 @@ Heartfelt thanks to the authors and contributors of the two source projects that
 
 If this open-source firmware helped your build, feel free to buy the maintainer a coffee! / 如果这个开源固件帮到了你，欢迎请作者喝杯咖啡：
 
-<p align="center">
-  <img src="docs/images/sponsor.jpg" alt="Sponsor QR Code / 赞赏码" width="320" />
-</p>
+<table align="center">
+  <tr>
+    <td align="center" width="300">
+      <a href="https://buymeacoffee.com/victorhall6055" target="_blank">
+        <img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Sponsor-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee" width="240" />
+      </a>
+      <br/><br/>
+      <a href="https://buymeacoffee.com/victorhall6055">BUY ME A COFFEE</a>
+    </td>
+    <td align="center" width="300">
+      <img src="https://github.com/VictorHall6055/P4can-universal-noreboot-plus/blob/main/docs/images/sponsor.jpg?raw=true" alt="Sponsor QR Code / 赞赏码" width="220" />
+    </td>
+  </tr>
+</table>
