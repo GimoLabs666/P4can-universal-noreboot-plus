@@ -1,4 +1,4 @@
-# P4can-universal-noreboot-plus（`3.35.3.10`）
+# P4can-universal-noreboot-plus（`3.35.3.11`）
 
 > **语言 / Language**：**简体中文** | **[English (README.md)](README.md)**
 
@@ -6,12 +6,15 @@
 
 设计第一原则：**防重启模块（`tlssc_norestart.h` / `0x331`）在任何时候均保留最高发送与任务调度优先级（`P4_TLSSC_NR_PRIORITY_YIELD`）**，新增功能绝不抢占防重启窗口。
 
-> **v3.35.3.10 更新内容**：
-> - 优化了仪表盘 UI（中英文版）。
-> - 修复 **C6** 概率性 Wi-Fi 连不上的问题：`802.11ax` 默认关闭，热点改用高兼容 11b/g/n HT20 并禁用调制解调器休眠，避免四次握手超时被误报为「密码错误」。
-> - 修复**中继模式断开后 Wi-Fi 连不上**的问题：上游掉线不再重建 SoftAP，重连探测更温和，已连接的热点客户端不掉线。
-> - 新增**副驾座椅调节 / 座椅记忆**（调试中，待完善）。
-> - Android 客户端更新至 **v1.3.1**（中文版）。
+> **v3.35.3.11 重要声明与更新内容 / Notice & Updates**：
+>
+> **重要声明 / Notice：** 由于发现存在未经授权倒卖、盗版打包本固件的情况，自 **v3.35.3.11** 版本起，仓库与发布页**不再更新最新源码与 32 MB 全量刷机包（`FULLFLASH`）**，本次仅推送 **ESP32-C5 与 ESP32-C6 的 OTA 升级包**，供已刷入固件的车主直接升级使用（仓库内源码及全量包保持在 `v3.35.3.10`）。/ Due to unauthorized commercial reselling, starting with **v3.35.3.11**, updated source code and 32 MB full-flash images are no longer uploaded publicly; only C5 and C6 OTA packages are provided.
+>
+> - 修复**远光爆闪手势触发后再拉一次不停止爆闪**的问题。 / Fixed single stalk-pull cancellation during active high-beam strobe.
+> - 修复**副驾座椅记忆开关点不开**并删除说明小字中的“选项 B：”，放开 Model YL 额外车身总线只读观测。 / Fixed passenger seat Easy Entry toggle, removed `"Option B: "`, and enabled YL extra BODY telemetry observation.
+> - 强化 **ESP32-C6** Wi-Fi 兼容性：默认关闭 5 GHz 与 Wi-Fi 6（802.11ax），锁定 2.4 GHz 11b/g/n HT20 并禁用 PMF，改善少数开发板概率连不上的问题。 / Hardened C6 defaults (5 GHz & Wi-Fi 6 OFF, 2.4 GHz HT20, PMF disabled).
+> - 全面优化**防重启秒注入**（适配焕新版休眠唤醒）：挂 P 档后将防重启优先级给到最高并将载荷写入内存缓存与异步落盘；下一次通电毫秒级秒注 `0x331`，其余功能在 **2 秒后**陆续启动，不影响正常功能使用。 / Elevated anti-reboot priority after P gear with fast memory cache, millisecond injection at power-on, and 2-second staggered startup for other features.
+> - 在**无线连接**板块新增**自动关闭热点**功能：支持开启开关与手动输入无设备连接等待时间（1–1440 分钟），超时自动关闭热点且不影响蓝牙连接功能。 / Added Auto-Disable Hotspot toggle and editable minutes input under Wireless settings without affecting BLE.
 
 <p align="center">
   <img src="docs/images/wifi-dns-filter.png" alt="中继域名过滤与 200/204 联网检测伪装" width="380" />

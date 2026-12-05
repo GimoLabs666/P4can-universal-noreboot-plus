@@ -1,4 +1,4 @@
-# P4can-universal-noreboot-plus (`3.35.3.10`)
+# P4can-universal-noreboot-plus (`3.35.3.11`)
 
 > **Language / 语言**: **English** | **[简体中文说明 (README.zh-CN.md)](README.zh-CN.md)**
 
@@ -6,12 +6,15 @@ An enhanced ESP32-P4 Tesla CAN gateway firmware built upon **[CARyanChan/P4can-u
 
 While adding new lighting, networking, and diagnostic capabilities, **TLSSC Anti-Reboot (`0x331` via `tlssc_norestart.h`) strictly retains the highest TX and task priority** on CAN-B (`P4_TLSSC_NR_PRIORITY_YIELD`). Both **ESP32-P4 + ESP32-C5** (5 GHz Dual-Band & Wi-Fi 6) and **ESP32-P4 + ESP32-C6** (2.4 GHz Wi-Fi 6) boards are supported with 32 MB flash builds.
 
-> **v3.35.3.10 Updates**:
-> - Polished the dashboard UI (English & zh-CN).
-> - Fixed intermittent Wi-Fi connection failures on **C6** boards: `802.11ax` now defaults off with a high-compatibility 11b/g/n HT20 AP and modem sleep disabled, avoiding the 4-way handshake timeouts that misreported "wrong password".
-> - Fixed Wi-Fi not reconnecting after the **relay (repeater) uplink** dropped: the SoftAP is no longer rebuilt, and reconnection probing is gentler so connected clients stay online.
-> - Added experimental **passenger seat adjustment / seat memory** (still being refined).
-> - Android companion app updated to **v1.3.1** (zh-CN).
+> **v3.35.3.11 Notice & Updates / 重要声明与更新内容**:
+>
+> **Important Notice (EN / 中文):** Due to unauthorized commercial reselling and pirated redistribution of this firmware, starting with **v3.35.3.11**, updated **source code** and **32 MB full-flash (`FULLFLASH`) images** are no longer uploaded publicly. Only **C5 and C6 OTA upgrade packages (`.OTA.REV3.X.bin`)** are released for existing owners to update via the Web dashboard. (Source code and full-flash files in this repo remain at `v3.35.3.10`.) / 由于近期发现存在未经授权倒卖本固件的情况，自 **v3.35.3.11** 起不再更新公开源码与 32 MB 全量刷机包（`FULLFLASH`），本次仅发布 **C5 与 C6 OTA 升级包**，供现有用户通过后台升级使用（仓库内源码及全量包维持在 `v3.35.3.10`）。
+>
+> - Fixed single stalk-pull cancellation during active high-beam strobe. / 修复远光爆闪手势触发后再拉一次拨杆不停止爆闪的问题。
+> - Fixed passenger seat memory Easy Entry toggle snapping back OFF and removed `"Option B: "` / `"选项 B："` helper text; enabled Model YL read-only extra BODY telemetry. / 修复副驾座椅记忆开关点不开并删除“选项 B：”小字，放开 YL 额外车身总线只读观测。
+> - Hardened ESP32-C6 Wi-Fi defaults (`5 GHz` & `Wi-Fi 6 / 802.11ax` disabled by default, 2.4 GHz 11b/g/n HT20, PMF disabled, event re-lock) to resolve intermittent connection issues. / 强化 C6 默认关闭 5 GHz 与 Wi-Fi 6，改善部分设备概率连不上热点的问题。
+> - Optimized anti-reboot (`0x331`) speed: highest priority after shifting to `P` gear, fast memory (`RTC_NOINIT_ATTR`) cache + async NVS write before power-off, millisecond immediate injection on power-on, and 2-second staggered startup for secondary features. / 挂 P 档后防重启升至最高优先级并写入内存缓存，下一次通电秒注入防重启，其余功能 2 秒后陆续启动。
+> - Added **Auto-Disable Hotspot** under Wireless settings (toggle + user-editable idle timeout minutes `1–1440`) without affecting Bluetooth functionality. / 无线连接新增「自动关闭热点」开关及自定义无连接等待时间输入框（1–1440 分钟），不影响蓝牙使用。
 
 <p align="center">
   <img src="docs/images/wifi-dns-filter.png" alt="Repeater DNS Domain Filter & 200/204 Probe Spoof" width="380" />

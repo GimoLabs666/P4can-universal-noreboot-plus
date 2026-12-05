@@ -1,42 +1,22 @@
 [
   {
     "file": "P4can-universal-noreboot.C5.en.OTA.REV3.X.bin",
-    "size": 1629200,
-    "sha256": "d44f04d35afcaff033d454ba37729d8c9c61fc094ca82b341d35d945ed8049a6"
-  },
-  {
-    "file": "P4can-universal-noreboot.C5.en.FULLFLASH.REV3.X.merged.bin",
-    "size": 33554432,
-    "sha256": "45eee1b9ea50b75aa58c49ae38d75c04de4cce8974fa53f9a653d5e0ad6dc12c"
+    "size": 1634800,
+    "sha256": "00ce17f466d3d0b1995e555a8571f045da0123e342ffffc75905558a4cbd2937"
   },
   {
     "file": "P4can-universal-noreboot.C5.zh-CN.OTA.REV3.X.bin",
-    "size": 1634112,
-    "sha256": "1357f364aef36495184e08b3793e5c305d6e557d9414cc72ce73a6f51a9eed05"
-  },
-  {
-    "file": "P4can-universal-noreboot.C5.zh-CN.FULLFLASH.REV3.X.merged.bin",
-    "size": 33554432,
-    "sha256": "2f8551bd3afccffe54acbbc3d01f65517ed663d1e6a1429d7a64305672b5dc9c"
+    "size": 1640656,
+    "sha256": "df543aabe99791cca2f156b0b48794d17712a07f9921ce4a8d4a6d2ec73d2c6c"
   },
   {
     "file": "P4can-universal-noreboot.C6.en.OTA.REV3.X.bin",
-    "size": 1629088,
-    "sha256": "66b499323224d919dfd7144baeb11f778e61dc605cc35c1c55da91d9f127ab71"
-  },
-  {
-    "file": "P4can-universal-noreboot.C6.en.FULLFLASH.REV3.X.merged.bin",
-    "size": 33554432,
-    "sha256": "3839b823434b9a75bea680d244c95f178bc0e381ae4231bcee5f02e1cc0793d8"
+    "size": 1634688,
+    "sha256": "9be27d1e2b3bc3307f43742d5fdd5253b9a72c6521920f747b21245f696383cd"
   },
   {
     "file": "P4can-universal-noreboot.C6.zh-CN.OTA.REV3.X.bin",
-    "size": 1634000,
-    "sha256": "b23d6fb4e04445a2779c683cde22815592c0758074d66c3401e83e4e53a8432a"
-  },
-  {
-    "file": "P4can-universal-noreboot.C6.zh-CN.FULLFLASH.REV3.X.merged.bin",
-    "size": 33554432,
-    "sha256": "91cb5547f85e09f1003e297ecb2457cedf5d9d8a9b5d6dbe4e43ee5da0b8cf93"
+    "size": 1640544,
+    "sha256": "e39a7d2cbc541520f18b7db6eef3e406644b8ab11f3eb594ec7f1a5e547386ad"
   }
 ]

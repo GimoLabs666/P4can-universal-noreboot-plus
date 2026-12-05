@@ -1,3 +1,25 @@
+# P4-CAN Universal 3.35.3.11 — 2026-12-05
+
+> ### Important Notice / 重要声明
+>
+> **English:** Due to unauthorized commercial reselling and pirated redistribution of this firmware, starting from **v3.35.3.11**, updated **source code** and **32 MB full-flash (`FULLFLASH`) images** are no longer uploaded publicly. Only the **C5 and C6 OTA upgrade packages (`.OTA.REV3.X.bin`)** are released for existing owners to upgrade via the Web dashboard. (Source code and full-flash files in this repository remain at `v3.35.3.10`.)
+>
+> **中文：** 由于发现存在未经授权倒卖、盗版打包本固件的行为，自 **v3.35.3.11** 版本起，仓库与发布页**不再更新最新源码及 32 MB 全量刷机包（`FULLFLASH`）**，本次仅推送 **ESP32-C5 与 ESP32-C6 的 OTA 升级包（`.OTA.REV3.X.bin`）**，供已安装固件的车主通过后台网页升级使用（仓库内源码与全量包保留在旧版 `v3.35.3.10`）。
+
+### English
+- **High-beam strobe single-pull stop fix**: Fixed an issue where pulling the left stalk once after triggering the high-beam strobe gesture failed to stop strobing; self-echo filtering now uses exact 4-byte `0x249` matching so real car stalk pulls are recognized cleanly even during active strobing.
+- **Passenger seat memory UI & YL telemetry fix**: Fixed the Easy Entry toggle snapping back OFF on click, removed `"Option B: "` from the helper text below the toggle, and enabled read-only extra BODY bus observation on Model YL.
+- **ESP32-C6 Wi-Fi defaults hardening**: Disabled 5 GHz and Wi-Fi 6 (`802.11ax`) by default on C6 firmware (`2.4 GHz` 11b/g/n HT20 + disabled PMF config + legacy protocol fallback + event re-lock) to resolve intermittent client connection failures.
+- **Refreshed vehicle anti-reboot (`0x331`) speed & wake optimization**: Elevated anti-reboot priority to highest after shifting into `P` gear, added fast memory (`RTC_NOINIT_ATTR`) cache plus asynchronous flash persistence before power-off, enabled immediate millisecond `0x331` injection on Chassis CAN at power-on, and deferred secondary features by 2 seconds without affecting normal usage.
+- **New feature — Auto-Disable Hotspot (`Wireless`)**: Added an Auto-Disable Hotspot toggle and manually editable timeout input (`1–1440` minutes) under Wireless settings; shuts down the Wi-Fi hotspot after the configured idle period with no connected clients after power-on while preserving S3XY Bluetooth functionality.
+
+### 中文
+- **修复远光爆闪手势触发后再拉一次不停止爆闪的问题**：升级左拨杆回显识别为 4 字节精确匹配环，并在爆闪运行期间持续响应单拉撤防动作，再拉一次即可立即停止爆闪并恢复空闲。
+- **修复副驾座椅记忆按钮点不开并删除“选项 B：”**：修复点击便利进出开关时先复位勾选状态再发送请求的问题，删去小字说明中的“选项 B：”，并放开 YL 额外车身总线的只读观测。
+- **修复 C6 开发板概率连不上 Wi-Fi**：C6 固件默认关闭 5 GHz 与 Wi-Fi 6（`802.11ax`），锁定 `2.4 GHz` 11b/g/n 20 MHz 带宽、禁用 PMF 并补充传统协议接口兜底与事件回调重锁。
+- **优化焕新版休眠重上电/冷启动防重启**：挂 `P` 档后将防重启任务及总线优先级提至最高并将载荷写入内存快速缓存（`RTC_NOINIT_ATTR`）与异步落盘；移除通电阻塞延时并在次通电毫秒级秒注 `0x331`，其余功能统一在 **2 秒后**陆续启动，不影响其他功能正常使用。
+- **无线连接新增「自动关闭热点」开关**：支持开关控制与手动输入无设备连接超时分钟数（`1–1440` 分钟）；通电后超过设定时间无设备连接即自动关闭热点（下次通电自动恢复），同时不影响蓝牙按键等其他功能。
+
 # P4-CAN Universal 3.35.3.10 — 2026-12-03
 
 Based on [VictorHall6055/P4can-universal-noreboot-plus](https://github.com/VictorHall6055/P4can-universal-noreboot-plus) (`3.35.3.10` + Android App `v1.3.1-zh-CN`):
