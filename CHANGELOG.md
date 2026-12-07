@@ -1,3 +1,44 @@
+# P4-CAN Universal 3.35.3.12 — 2026-12-07
+
+> ### Important Notice / 重要声明
+>
+> **English:** Due to unauthorized commercial reselling and pirated redistribution of this firmware, starting from **v3.35.3.11**, updated **source code** and **32 MB full-flash (`FULLFLASH`) images** are no longer uploaded publicly. Only the **C5 and C6 OTA upgrade packages (`.OTA.REV3.X.bin`)** and **Android / iOS Companion Apps (`v1.3.1`)** are released for existing owners to upgrade and use. (Source code and full-flash files in this repository remain at `v3.35.3.10`.)
+>
+> **中文：** 由于发现存在未经授权倒卖、盗版打包本固件的行为，自 **v3.35.3.11** 版本起，仓库与发布页**不再更新最新源码及 32 MB 全量刷机包（`FULLFLASH`）**，仅推送 **ESP32-C5 与 ESP32-C6 的 OTA 升级包（`.OTA.REV3.X.bin`）** 以及 **Android / 苹果 iOS 控制端 App（`v1.3.1`）**，供已安装固件的车主升级与连接使用（仓库内源码与全量包维持在旧版 `v3.35.3.10`）。
+
+### English
+- **Fixed AP Forced High Beam strobing instead of staying steady ON**: Engaging Autopilot with AP Forced High Beam enabled now holds steady high beam cleanly instead of accidentally entering high-beam strobe.
+- **New High-Beam Strobe Mode (`Tap 2x · Hold Continuous · Release Off`) & Adjustable Strobe Speed (`40–250 ms`)**: Added an anti-forget strobe mode — pull stalk (or press button) once to flash high beam twice, hold without releasing to strobe continuously, and release to turn off immediately — while keeping existing strobe modes and adding a shared `40–250 ms` half-period speed slider (default `70 ms` / `7.1 Hz`) for both High-Beam Strobe and Horn Flash.
+- **Fixed High-Beam Strobe & Horn-to-High-Beam Flash on Stalkless / Refreshed Vehicles (Model 3 Highland & Model Y Juniper)**: Added `0x3C2` MUX1 steering-wheel high-beam button support and `0x2E1` horn detection fallback (with walk-away lock honk filtering), enabling full high-beam strobe and horn-flash linkage on refreshed vehicles without turn-signal stalks.
+- **New Feature — Unlimited-Range Summon**: Unlocks Summon distance limits via `10 Hz` vehicle-to-phone GPS heartbeat synchronization on Chassis CAN with live target distance telemetry, strictly yielding to `0x331` Anti-Reboot highest priority.
+- **Wholesale SmartShift Upgrade + Steering Scroll-Wheel Shifting**: Upgraded to the new SmartShift control suite (`Auto / V12 / V13·V14` protocol matching, park brake-light sync, dynamic steering-angle gate, multi-point turn shift limit) plus custom left/right scroll-wheel gear shifting and stopped (`0 km/h`) right-wheel press-to-Park (`P`).
+- **New Apple iOS Companion App (`v1.3.1`) alongside Android App (`v1.3.1`)**: Added native iPhone/iPad dashboard control app (`P4can-App-v1.3.1-zh-CN.ipa`) matching Android `v1.3.1` (`P4can-App-v1.3.1-zh-CN.apk`) with 3-mode one-tap switching (`192.168.4.1` AP / Phone Hotspot Relay `UDP 42100` / `100.100.1.1` Pseudo-Public IP), OTA firmware upload, and chunked CAN log export.
+
+### 中文
+- **修复 AP 强制远光开启后开远光变爆闪的问题**：车辆开启 AP 状态下推远光现在稳定保持远光常亮，不再误触发远光爆闪。
+- **新增防忘关远光频闪模式与远光频闪速度无级可调**：新增「拉一下拨杆（或按一下按键）闪两次远光，拉住不松手持续闪远光，松手立即关闭远光」模式，彻底解决触发爆闪后忘记手动关闭的问题（同时保留原有模式）；新增 `40–250 ms` 远光频闪速度滑块（默认 `70 ms`），远光爆闪与按喇叭联动共用该速度并支持掉电保存。
+- **修复无怀挡 / 焕新版车型远光爆闪与按喇叭远光联动**：新增 `0x3C2` MUX1 方向盘远光按键监听与下发，以及 `0x2E1` 喇叭状态兜底识别（自动过滤离车落锁鸣笛误闪），使焕新版 Model 3 / Model Y 等无怀挡拨杆车型也能完整使用远光爆闪与喇叭远光联动。
+- **新增「无限距离召唤」功能**：在严格遵循 `0x331` 防重启最高优先级让行机制的前提下，通过底盘 CAN `10 Hz` 车辆定位同步心跳解除智能召唤距离限制，并支持实时显示召唤目标距离。
+- **整套升级新版「自动换挡（SmartShift）」及方向盘滚轮换挡**：整套替换为新版自动换挡策略引擎，支持 `Auto / V12 / V13·V14` 协议自动匹配、驻车刹车灯同步、窄车位动态大转向角门限、打方向/倒车换挡次数上限，并新增左右滚轮自定义换挡（含刹车授权开关）及 `0 km/h` 右滚轮按压挂 `P` 挡。
+- **新增苹果 iOS 控制端 App（`v1.3.1`）与安卓 App（`v1.3.1`）双端下载**：发布苹果手机原生控制端 `P4can-App-v1.3.1-zh-CN.ipa`（与安卓 `P4can-App-v1.3.1-zh-CN.apk` 同为 `1.3.1` 版），完整支持 `192.168.4.1`、iPhone 个人热点中继（`UDP 42100` 免切 Wi-Fi 自动发现）与 `100.100.1.1` 三模式直达控制台。
+
+<table align="center">
+  <tr>
+    <td align="center" width="300">
+      <a href="https://buymeacoffee.com/victorhall6055" target="_blank">
+        <img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Sponsor-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee" width="240" />
+      </a>
+      <br/><br/>
+      <a href="https://buymeacoffee.com/victorhall6055">BUY ME A COFFEE</a>
+    </td>
+    <td align="center" width="300">
+      <img src="https://github.com/VictorHall6055/P4can-universal-noreboot-plus/blob/main/docs/images/sponsor.jpg?raw=true" alt="Sponsor QR Code / 赞赏码" width="220" />
+    </td>
+  </tr>
+</table>
+
+---
+
 # P4-CAN Universal 3.35.3.11 — 2026-12-05
 
 > ### Important Notice / 重要声明

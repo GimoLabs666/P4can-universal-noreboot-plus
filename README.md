@@ -1,4 +1,4 @@
-# P4can-universal-noreboot-plus (`3.35.3.11`)
+# P4can-universal-noreboot-plus (`3.35.3.12`)
 
 > **Language / 语言**: **English** | **[简体中文说明 (README.zh-CN.md)](README.zh-CN.md)**
 
@@ -6,15 +6,23 @@ An enhanced ESP32-P4 Tesla CAN gateway firmware built upon **[CARyanChan/P4can-u
 
 While adding new lighting, networking, and diagnostic capabilities, **TLSSC Anti-Reboot (`0x331` via `tlssc_norestart.h`) strictly retains the highest TX and task priority** on CAN-B (`P4_TLSSC_NR_PRIORITY_YIELD`). Both **ESP32-P4 + ESP32-C5** (5 GHz Dual-Band & Wi-Fi 6) and **ESP32-P4 + ESP32-C6** (2.4 GHz Wi-Fi 6) boards are supported with 32 MB flash builds.
 
-> **v3.35.3.11 Notice & Updates / 重要声明与更新内容**:
+### 📱 Companion Control Apps Download (`v1.3.1` — Android & Apple iOS) / 手机控制端 App 下载
+
+| Platform / 平台 | Version | Direct Download (Repo) / 仓库直链下载 | GitHub Release Download / 发布页下载 | Notes / 安装说明 |
+| --- | --- | --- | --- | --- |
+| **Android (安卓)** | `v1.3.1` | **[P4can-App-v1.3.1-zh-CN.apk](https://github.com/VictorHall6055/P4can-universal-noreboot-plus/raw/main/Final-Build/P4can-App-v1.3.1-zh-CN.apk)** | **[Release APK](https://github.com/VictorHall6055/P4can-universal-noreboot-plus/releases/download/v3.35.3.12/P4can-App-v1.3.1-zh-CN.apk)** | Supports `192.168.4.1`, Phone Hotspot Relay (`UDP 42100`), & `100.100.1.1` (uninstall old `1.2.1` first). |
+| **Apple iOS (苹果 iPhone / iPad)** | `v1.3.1` | **[P4can-App-v1.3.1-zh-CN.ipa](https://github.com/VictorHall6055/P4can-universal-noreboot-plus/raw/main/Final-Build/P4can-App-v1.3.1-zh-CN.ipa)** | **[Release IPA](https://github.com/VictorHall6055/P4can-universal-noreboot-plus/releases/download/v3.35.3.12/P4can-App-v1.3.1-zh-CN.ipa)** | iOS 15.0+ native `arm64`; install via **Sideloadly / 爱思助手 (i4Tools) / AltStore / TrollStore (巨魔)**. |
+
+> **v3.35.3.12 Notice & Updates / 重要声明与更新内容**:
 >
-> **Important Notice (EN / 中文):** Due to unauthorized commercial reselling and pirated redistribution of this firmware, starting with **v3.35.3.11**, updated **source code** and **32 MB full-flash (`FULLFLASH`) images** are no longer uploaded publicly. Only **C5 and C6 OTA upgrade packages (`.OTA.REV3.X.bin`)** are released for existing owners to update via the Web dashboard. (Source code and full-flash files in this repo remain at `v3.35.3.10`.) / 由于近期发现存在未经授权倒卖本固件的情况，自 **v3.35.3.11** 起不再更新公开源码与 32 MB 全量刷机包（`FULLFLASH`），本次仅发布 **C5 与 C6 OTA 升级包**，供现有用户通过后台升级使用（仓库内源码及全量包维持在 `v3.35.3.10`）。
+> **Important Notice (EN / 中文):** Due to unauthorized commercial reselling and pirated redistribution of this firmware, starting with **v3.35.3.11**, updated **source code** and **32 MB full-flash (`FULLFLASH`) images** are no longer uploaded publicly. Only **C5 and C6 OTA upgrade packages (`.OTA.REV3.X.bin`)** and the compiled **Android & iOS Companion Apps (`v1.3.1`)** are released for existing owners. (Source code and full-flash files in this repo remain at `v3.35.3.10`.) / 由于近期发现存在未经授权倒卖本固件的情况，自 **v3.35.3.11** 起不再更新公开源码与 32 MB 全量刷机包（`FULLFLASH`），仅发布 **C5 与 C6 OTA 升级包** 及 **安卓 / 苹果 iOS 控制端 App（`v1.3.1`）**，供现有用户升级与连接使用（仓库内源码及全量包维持在 `v3.35.3.10`）。
 >
-> - Fixed single stalk-pull cancellation during active high-beam strobe. / 修复远光爆闪手势触发后再拉一次拨杆不停止爆闪的问题。
-> - Fixed passenger seat memory Easy Entry toggle snapping back OFF and removed `"Option B: "` / `"选项 B："` helper text; enabled Model YL read-only extra BODY telemetry. / 修复副驾座椅记忆开关点不开并删除“选项 B：”小字，放开 YL 额外车身总线只读观测。
-> - Hardened ESP32-C6 Wi-Fi defaults (`5 GHz` & `Wi-Fi 6 / 802.11ax` disabled by default, 2.4 GHz 11b/g/n HT20, PMF disabled, event re-lock) to resolve intermittent connection issues. / 强化 C6 默认关闭 5 GHz 与 Wi-Fi 6，改善部分设备概率连不上热点的问题。
-> - Optimized anti-reboot (`0x331`) speed: highest priority after shifting to `P` gear, fast memory (`RTC_NOINIT_ATTR`) cache + async NVS write before power-off, millisecond immediate injection on power-on, and 2-second staggered startup for secondary features. / 挂 P 档后防重启升至最高优先级并写入内存缓存，下一次通电秒注入防重启，其余功能 2 秒后陆续启动。
-> - Added **Auto-Disable Hotspot** under Wireless settings (toggle + user-editable idle timeout minutes `1–1440`) without affecting Bluetooth functionality. / 无线连接新增「自动关闭热点」开关及自定义无连接等待时间输入框（1–1440 分钟），不影响蓝牙使用。
+> - **Fixed AP Forced High Beam strobing instead of steady ON**: Engaging Autopilot with AP Forced High Beam enabled now holds steady high beam cleanly instead of triggering strobe. / 修复 **AP 强制远光**开启后在车辆开启 AP 时推远光变成远光爆闪而非远光常亮的问题。
+> - **New anti-forget High-Beam Strobe Mode & Adjustable Strobe Speed (`40–250 ms`)**: Added `Tap 2x · Hold Continuous · Release Off` mode (pull once to flash twice, hold to strobe continuously, release to turn off immediately) plus a shared `40–250 ms` speed slider (default `70 ms`). / 新增**「拉一下闪两次远光、拉住不松手持续频闪、松手即关」**远光模式（防止触发爆闪后忘关），并新增 **远光频闪速度可调**（`40–250 ms`，爆闪与喇叭联动共用）。
+> - **Fixed Stalkless / Refreshed Vehicle High-Beam Strobe & Horn Flash**: Added `0x3C2` MUX1 steering-wheel high-beam switch control and `0x2E1` horn detection fallback (filtering walk-away lock chirps) for Model 3 Highland & Model Y Juniper. / 修复**无怀挡拨杆 / 焕新版车型**无法使用远光爆闪及按喇叭不触发远光联动的问题（自动过滤锁车鸣笛误闪）。
+> - **Added Unlimited-Range Summon**: Unlocks Summon range restriction via `10 Hz` GPS heartbeat sync on Chassis CAN with live goal distance display while strictly yielding to `0x331` Anti-Reboot. / 新增**无限距离召唤**功能（严格让行 `0x331` 防重启最高优先级）。
+> - **Wholesale SmartShift Upgrade + Scroll-Wheel Shifting**: Upgraded to the new SmartShift engine (`Auto / V12 / V13·V14`, park brake-light sync, dynamic steering-angle gate, shift limit) plus left/right scroll-wheel gear shifting and `0 km/h` right-wheel press-to-Park (`P`). / **自动换挡整套升级**并新增方向盘左右滚轮换挡与 `0 km/h` 右滚轮按压挂 `P` 挡。
+> - **Added Apple iOS Companion App (`v1.3.1`)**: Native iPhone/iPad control app (`P4can-App-v1.3.1-zh-CN.ipa`) alongside Android `v1.3.1` (`P4can-App-v1.3.1-zh-CN.apk`). / 新增**苹果手机 iOS 控制端 App（`v1.3.1`）**，与安卓 `v1.3.1` 双端同步提供下载。
 
 <p align="center">
   <img src="docs/images/wifi-dns-filter.png" alt="Repeater DNS Domain Filter & 200/204 Probe Spoof" width="380" />
@@ -65,15 +73,16 @@ Turn your P4-CAN module into an internet-sharing **AP + STA NAPT repeater** so p
   <img src="docs/images/home-overview.png" alt="Home Dashboard with MCU Temperature and Uptime" width="380" />
 </p>
 
-### 5. Multi-Mode Android Companion App (`android-app/`, `v1.3.0` / `v1.3.1`)
-Download APK directly (also attached to **GitHub Releases**; uninstall any previous `1.2.1` signature build before installing):
-- **[P4can-App-v1.3.1-zh-CN.apk](android-app/P4can-App-v1.3.1-zh-CN.apk)** — `v1.3.1` (zh-CN): predictive back navigation (Android 13+), WebView history back, double-back-to-exit confirmation.
-- **[P4can-App-v1.3.0-multi-mode.apk](android-app/P4can-App-v1.3.0-multi-mode.apk)** — `v1.3.0` (multi-mode).
+### 5. Multi-Mode Android & Apple iOS Companion Apps (`v1.3.1`)
+Download the Android `.apk` or Apple iOS `.ipa` directly below (also attached to **GitHub Releases**):
+- **Android (`v1.3.1`, zh-CN)**: **[P4can-App-v1.3.1-zh-CN.apk](https://github.com/VictorHall6055/P4can-universal-noreboot-plus/raw/main/Final-Build/P4can-App-v1.3.1-zh-CN.apk)** ([Release Mirror](https://github.com/VictorHall6055/P4can-universal-noreboot-plus/releases/download/v3.35.3.12/P4can-App-v1.3.1-zh-CN.apk)) — Android 13+ predictive back navigation, WebView history back, double-back-to-exit confirmation (uninstall any older `1.2.1` signature build before installing).
+- **Apple iOS / iPhone (`v1.3.1`, zh-CN)**: **[P4can-App-v1.3.1-zh-CN.ipa](https://github.com/VictorHall6055/P4can-universal-noreboot-plus/raw/main/Final-Build/P4can-App-v1.3.1-zh-CN.ipa)** ([Release Mirror](https://github.com/VictorHall6055/P4can-universal-noreboot-plus/releases/download/v3.35.3.12/P4can-App-v1.3.1-zh-CN.ipa)) — Native `arm64` iOS 15.0+ app with left-edge swipe back, top `‹ 连接` quick switcher, Keychain-protected profiles, OTA `.bin` upload, and chunked CAN log export to iOS Files (install via **Sideloadly / 爱思助手 i4Tools / AltStore / TrollStore**).
+- **Android (`v1.3.0`, multi-mode)**: **[P4can-App-v1.3.0-multi-mode.apk](android-app/P4can-App-v1.3.0-multi-mode.apk)**.
 
-Connection modes (`v1.3.0` multi-mode build):
-- **Mode 1 — Default AP (`192.168.4.1`)**: Original direct AP connection mode via `WifiNetworkSpecifier` or manual Wi-Fi.
-- **Mode 2 — Phone Hotspot Relay (No Wi-Fi Switch Needed)**: Keep your phone's Personal Hotspot enabled for ESP32 STA uplink; the app locates ESP32 automatically via **UDP `42100` broadcast** (`P4CAN_DISCOVER`) + fast LAN `/24` HTTP probing without disconnecting cellular data or hotspot.
-- **Mode 3 — Pseudo-Public AP IP (`100.100.1.1`)**: Removes the hardcoded `192.168.4.1`-only HTTP restriction in `UrlPolicy` and `network_security_config.xml`, allowing saving and direct HTTP connection to `100.100.1.1` or custom private IPv4 addresses.
+Connection modes (`v1.3.1` Android & iOS):
+- **Mode 1 — Default AP (`192.168.4.1`)**: Direct ESP32 Wi-Fi AP connection (on iPhone, automatically probes and opens the console when returning from iOS Wi-Fi Settings).
+- **Mode 2 — Phone Hotspot Relay (No Wi-Fi Switch Needed)**: Keep your phone's Personal Hotspot enabled for ESP32 STA uplink; the app locates ESP32 automatically via **UDP `42100` broadcast** (`P4CAN_DISCOVER`) + fast hotspot subnet probing (including iPhone `bridge100` `172.20.10.0/28`) without disconnecting cellular data.
+- **Mode 3 — Pseudo-Public AP IP (`100.100.1.1`)**: Direct HTTP access to `http://100.100.1.1/` or custom private IPv4 addresses without HTTPS certificate prompts.
 
 ### 6. Passenger Seat Adjustment / Seat Memory (Experimental, `seat_memory.h` / `seat_memory_pure.h`)
 - Reads real-time passenger seat position feedback from the BODY CAN bus (`0x4E3`) and applies saved positions via the seat control template (`0x4F3`), with occupancy & seatbelt awareness, a dedicated task and HTTP API endpoints (`/api/seat/stats`, `/api/seat/config`, `/api/seat/action`); observe-only on Model YL.

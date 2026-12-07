@@ -1,4 +1,4 @@
-# P4can-universal-noreboot-plus（`3.35.3.11`）
+# P4can-universal-noreboot-plus（`3.35.3.12`）
 
 > **语言 / Language**：**简体中文** | **[English (README.md)](README.md)**
 
@@ -6,15 +6,23 @@
 
 设计第一原则：**防重启模块（`tlssc_norestart.h` / `0x331`）在任何时候均保留最高发送与任务调度优先级（`P4_TLSSC_NR_PRIORITY_YIELD`）**，新增功能绝不抢占防重启窗口。
 
-> **v3.35.3.11 重要声明与更新内容 / Notice & Updates**：
+### 📱 手机控制端 App 下载（Android 安卓 & Apple 苹果 iOS `v1.3.1`）
+
+| 平台 | 版本号 | 仓库直链下载 | GitHub Releases 发布页下载 | 安装与使用说明 |
+| --- | --- | --- | --- | --- |
+| **Android（安卓手机）** | `v1.3.1` | **[P4can-App-v1.3.1-zh-CN.apk](https://github.com/VictorHall6055/P4can-universal-noreboot-plus/raw/main/Final-Build/P4can-App-v1.3.1-zh-CN.apk)** | **[发布页下载 APK](https://github.com/VictorHall6055/P4can-universal-noreboot-plus/releases/download/v3.35.3.12/P4can-App-v1.3.1-zh-CN.apk)** | 支持 `192.168.4.1`、手机热点中继（`UDP 42100`）与 `100.100.1.1`（如装有旧版 `1.2.1` 请先卸载）。 |
+| **Apple iOS（苹果 iPhone / iPad）** | `v1.3.1` | **[P4can-App-v1.3.1-zh-CN.ipa](https://github.com/VictorHall6055/P4can-universal-noreboot-plus/raw/main/Final-Build/P4can-App-v1.3.1-zh-CN.ipa)** | **[发布页下载 IPA](https://github.com/VictorHall6055/P4can-universal-noreboot-plus/releases/download/v3.35.3.12/P4can-App-v1.3.1-zh-CN.ipa)** | 原生 `arm64`（iOS 15.0+），通过 **爱思助手 / Sideloadly / AltStore / 巨魔 TrollStore** 签名或免签安装。 |
+
+> **v3.35.3.12 重要声明与更新内容 / Notice & Updates**：
 >
-> **重要声明 / Notice：** 由于发现存在未经授权倒卖、盗版打包本固件的情况，自 **v3.35.3.11** 版本起，仓库与发布页**不再更新最新源码与 32 MB 全量刷机包（`FULLFLASH`）**，本次仅推送 **ESP32-C5 与 ESP32-C6 的 OTA 升级包**，供已刷入固件的车主直接升级使用（仓库内源码及全量包保持在 `v3.35.3.10`）。/ Due to unauthorized commercial reselling, starting with **v3.35.3.11**, updated source code and 32 MB full-flash images are no longer uploaded publicly; only C5 and C6 OTA packages are provided.
+> **重要声明 / Notice：** 由于发现存在未经授权倒卖、盗版打包本固件的情况，自 **v3.35.3.11** 版本起，仓库与发布页**不再更新最新源码与 32 MB 全量刷机包（`FULLFLASH`）**，仅推送 **ESP32-C5 与 ESP32-C6 的 OTA 升级包** 以及 **安卓 / 苹果 iOS 控制端 App（`v1.3.1`）**，供已刷入固件的车主直接升级与连接使用（仓库内源码及全量包保持在 `v3.35.3.10`）。/ Due to unauthorized commercial reselling, starting with **v3.35.3.11**, updated source code and 32 MB full-flash images are no longer uploaded publicly; only C5/C6 OTA packages and the compiled Android & iOS companion apps (`v1.3.1`) are provided.
 >
-> - 修复**远光爆闪手势触发后再拉一次不停止爆闪**的问题。 / Fixed single stalk-pull cancellation during active high-beam strobe.
-> - 修复**副驾座椅记忆开关点不开**并删除说明小字中的“选项 B：”，放开 Model YL 额外车身总线只读观测。 / Fixed passenger seat Easy Entry toggle, removed `"Option B: "`, and enabled YL extra BODY telemetry observation.
-> - 强化 **ESP32-C6** Wi-Fi 兼容性：默认关闭 5 GHz 与 Wi-Fi 6（802.11ax），锁定 2.4 GHz 11b/g/n HT20 并禁用 PMF，改善少数开发板概率连不上的问题。 / Hardened C6 defaults (5 GHz & Wi-Fi 6 OFF, 2.4 GHz HT20, PMF disabled).
-> - 全面优化**防重启秒注入**（适配焕新版休眠唤醒）：挂 P 档后将防重启优先级给到最高并将载荷写入内存缓存与异步落盘；下一次通电毫秒级秒注 `0x331`，其余功能在 **2 秒后**陆续启动，不影响正常功能使用。 / Elevated anti-reboot priority after P gear with fast memory cache, millisecond injection at power-on, and 2-second staggered startup for other features.
-> - 在**无线连接**板块新增**自动关闭热点**功能：支持开启开关与手动输入无设备连接等待时间（1–1440 分钟），超时自动关闭热点且不影响蓝牙连接功能。 / Added Auto-Disable Hotspot toggle and editable minutes input under Wireless settings without affecting BLE.
+> - 修复 **AP 强制远光开启后在开启 AP 时开远光变爆闪**而非远光常亮的问题。 / Fixed AP Forced High Beam strobing instead of holding steady high beam when Autopilot is engaged.
+> - 新增**防忘关远光频闪模式**（「拉一下闪两次远光，拉住拨杆/按键不松手持续频闪，松手立即关闭远光」）并保留原有模式；新增 **远光频闪速度无级可调**（`40–250 ms`，远光爆闪与喇叭联动共用）。 / Added `Tap 2x · Hold Continuous · Release Off` high-beam strobe mode and adjustable `40–250 ms` strobe speed slider.
+> - 修复**没有怀挡拨杆 / 焕新版车型（Model 3 焕新版、Model Y 焕新版）**无法使用远光爆闪及按喇叭不触发远光联动的问题（自动过滤离车落锁鸣笛误闪）。 / Fixed High-Beam Strobe and Horn-to-High-Beam Flash on stalkless / refreshed vehicles via `0x3C2` MUX1 & `0x2E1`.
+> - 新增**无限距离召唤**功能：底盘 CAN `10 Hz` 车辆定位同步心跳并显示目标距离，严格遵循 `0x331` 防重启最高优先级让行。 / Added Unlimited-Range Summon with `0x331` Anti-Reboot priority yield.
+> - **自动换挡（SmartShift）整套升级**：支持 `Auto / V12 / V13·V14` 协议自动匹配、驻车刹车灯同步、窄车位动态转向角门限、换挡次数上限，以及**方向盘左右滚轮自定义换挡**与 **`0 km/h` 右滚轮按压挂 `P` 挡**。 / Upgraded SmartShift suite with scroll-wheel shifting and `0 km/h` right-wheel press-to-Park.
+> - 新增**苹果手机 iOS 控制端 App（`v1.3.1`）**，与安卓版 `v1.3.1` 双端同步提供下载。 / Added native Apple iOS Companion App (`v1.3.1`) alongside Android (`v1.3.1`).
 
 <p align="center">
   <img src="docs/images/wifi-dns-filter.png" alt="中继域名过滤与 200/204 联网检测伪装" width="380" />
@@ -64,15 +72,16 @@
   <img src="docs/images/home-overview.png" alt="主页顶部温度与运行时长显示" width="380" />
 </p>
 
-### 5. 全新多模式 Android 控制端 App（`android-app/`，`v1.3.0` / `v1.3.1`）
-安装包直接下载（同时随 **GitHub Releases** 附带发布；由于更换签名，请先卸载旧版 `1.2.1` 后安装）：
-- **[P4can-App-v1.3.1-zh-CN.apk](android-app/P4can-App-v1.3.1-zh-CN.apk)** — `v1.3.1`（中文版）：支持 Android 13+ 预测性返回手势、WebView 历史页返回、双击返回键退出确认。
-- **[P4can-App-v1.3.0-multi-mode.apk](android-app/P4can-App-v1.3.0-multi-mode.apk)** — `v1.3.0`（多模式版）。
+### 5. 多模式 Android 与苹果 iOS 控制端 App（`v1.3.1`）
+安装包直接下载（同时随 **GitHub Releases** 附带发布）：
+- **Android 安卓版（`v1.3.1` 中文版）**：**[P4can-App-v1.3.1-zh-CN.apk](https://github.com/VictorHall6055/P4can-universal-noreboot-plus/raw/main/Final-Build/P4can-App-v1.3.1-zh-CN.apk)**（[发布页镜像下载](https://github.com/VictorHall6055/P4can-universal-noreboot-plus/releases/download/v3.35.3.12/P4can-App-v1.3.1-zh-CN.apk)）—— 支持 Android 13+ 预测性返回手势、WebView 历史页返回、双击返回键退出确认（如装有旧版 `1.2.1` 请先卸载）。
+- **Apple iOS 苹果版（`v1.3.1` 中文版）**：**[P4can-App-v1.3.1-zh-CN.ipa](https://github.com/VictorHall6055/P4can-universal-noreboot-plus/raw/main/Final-Build/P4can-App-v1.3.1-zh-CN.ipa)**（[发布页镜像下载](https://github.com/VictorHall6055/P4can-universal-noreboot-plus/releases/download/v3.35.3.12/P4can-App-v1.3.1-zh-CN.ipa)）—— 原生 `arm64`（支持 iOS 15.0+），内置左边缘右滑返回、顶栏 `‹ 连接` 快捷切换、钥匙串加密、OTA 固件上传与 CAN 日志分块导出到「文件」App（通过 **爱思助手 / Sideloadly / AltStore / 巨魔 TrollStore** 安装）。
+- **Android 旧版（`v1.3.0` 多模式版）**：**[P4can-App-v1.3.0-multi-mode.apk](android-app/P4can-App-v1.3.0-multi-mode.apk)**。
 
-连接模式（`v1.3.0` 多模式版）：
-- **模式 1 · 原始 AP 直连（`192.168.4.1`）**：保留原版自动/手动连接模块 Wi-Fi 逻辑。
-- **模式 2 · 手机热点中继连接（免连 ESP32 热点）**：当手机已开启个人热点供 ESP32 中继联网时，无需再将手机 Wi-Fi 切去连模块；App 通过 **UDP `42100` 广播发现** + 热点网段并发探测自动定位 ESP32 并打开控制台，手机移动网络与热点全程在线（亦支持手动指定固定 IP）。
-- **模式 3 · 伪公网 IP 直连（`100.100.1.1`）**：解除原版仅允许 `192.168.4.1` HTTP 保存与明文访问的限制，支持直接保存并连接 `100.100.1.1` 或其它合法内网 IPv4 地址。
+三种连接模式（安卓 & iOS `v1.3.1` 通用）：
+- **模式 1 · 原始 AP 直连（`192.168.4.1`）**：连接模块热点直达控制台（iPhone 在系统设置连好热点切回应用时自动探测进入控制台）。
+- **模式 2 · 手机热点中继连接（免连 ESP32 热点）**：手机开启个人热点供 ESP32 中继联网时无需切换手机 Wi-Fi；App 通过 **UDP `42100` 广播发现** + 热点网段（含 iPhone `bridge100` `172.20.10.0/28`）并发探测自动定位 ESP32 并打开控制台，手机移动网络与热点全程在线。
+- **模式 3 · 伪公网 IP 直连（`100.100.1.1`）**：支持免证书直接保存并访问 `http://100.100.1.1/` 或其它自定义内网 IPv4 地址。
 
 ### 6. 副驾座椅调节 / 座椅记忆（调试中，`seat_memory.h` / `seat_memory_pure.h`）
 - 读取车身 CAN 总线副驾座椅实时位置反馈（`0x4E3`），按座椅控制模板（`0x4F3`）下发调节与记忆位置，具备占位 / 安全带感知、独立任务与 HTTP API（`/api/seat/stats`、`/api/seat/config`、`/api/seat/action`）；Model YL 上仅观测不发送。
@@ -128,10 +137,21 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Compile-P4-C5-C6.ps1
 
 ---
 
-## 赞赏支持
+## 赞赏支持 / Support
 
-如果这个开源项目帮到了你，欢迎请作者喝杯咖啡 ☕：
+如果这个开源项目帮到了你，欢迎请作者喝杯咖啡 ☕ / If this open-source firmware helped your build, feel free to buy the maintainer a coffee:
 
-<p align="center">
-  <img src="docs/images/sponsor.jpg" alt="一缕微光 的赞赏码" width="320" />
-</p>
+<table align="center">
+  <tr>
+    <td align="center" width="300">
+      <a href="https://buymeacoffee.com/victorhall6055" target="_blank">
+        <img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Sponsor-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee" width="240" />
+      </a>
+      <br/><br/>
+      <a href="https://buymeacoffee.com/victorhall6055">BUY ME A COFFEE</a>
+    </td>
+    <td align="center" width="300">
+      <img src="https://github.com/VictorHall6055/P4can-universal-noreboot-plus/blob/main/docs/images/sponsor.jpg?raw=true" alt="Sponsor QR Code / 赞赏码" width="220" />
+    </td>
+  </tr>
+</table>
