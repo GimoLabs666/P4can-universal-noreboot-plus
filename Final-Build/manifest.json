@@ -1,22 +1,32 @@
 [
   {
     "file": "P4can-universal-noreboot.C5.en.OTA.REV3.X.bin",
-    "size": 1634800,
-    "sha256": "00ce17f466d3d0b1995e555a8571f045da0123e342ffffc75905558a4cbd2937"
+    "size": 1662544,
+    "sha256": "535f4cb02efc4686447b602fb97ac2855008812fefc30867d7e95be8c8f8496a"
   },
   {
     "file": "P4can-universal-noreboot.C5.zh-CN.OTA.REV3.X.bin",
-    "size": 1640656,
-    "sha256": "df543aabe99791cca2f156b0b48794d17712a07f9921ce4a8d4a6d2ec73d2c6c"
+    "size": 1668944,
+    "sha256": "a584b8f16389ac6f9f325bea74ada79b5f0ae92e35a4ecc193e497f0fe7b1536"
   },
   {
     "file": "P4can-universal-noreboot.C6.en.OTA.REV3.X.bin",
-    "size": 1634688,
-    "sha256": "9be27d1e2b3bc3307f43742d5fdd5253b9a72c6521920f747b21245f696383cd"
+    "size": 1662240,
+    "sha256": "407d5886ba7f0c72577bf9556e664aaeff56cc03bb7b0ad27af82309928ad9c4"
   },
   {
     "file": "P4can-universal-noreboot.C6.zh-CN.OTA.REV3.X.bin",
-    "size": 1640544,
-    "sha256": "e39a7d2cbc541520f18b7db6eef3e406644b8ab11f3eb594ec7f1a5e547386ad"
+    "size": 1668640,
+    "sha256": "9e668c6e526831f7b467142ffdf49307a11593fe2f2b095394ecaa6e697fd4d1"
+  },
+  {
+    "file": "P4can-App-v1.3.1-zh-CN.apk",
+    "size": 185201,
+    "sha256": "29b11b8991d208e03daf584503d74bc31ceabf687cc7d54ecde6ae79c27b5ddd"
+  },
+  {
+    "file": "P4can-App-v1.3.1-zh-CN.ipa",
+    "size": 517386,
+    "sha256": "6af7aae5c9c499e21d8ffba2de3105decd18a22ddec3ec51e22c8dd2c6a480ed"
   }
 ]
